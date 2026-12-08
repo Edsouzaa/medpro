@@ -1,7 +1,7 @@
 package br.com.medpro.enums;
 
 public enum Especialidade {
-        CADIOLOGIA,
+        CARDIOLOGIA,
         DERMATOLOGIA,
         GINECOLOGIA,
         ORTOPEDIA

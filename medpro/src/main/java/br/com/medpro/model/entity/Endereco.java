@@ -7,8 +7,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 @Embeddable
-@Getter 
-@NoArgsConstructor 
+@Getter
+@NoArgsConstructor
 @AllArgsConstructor
 public class Endereco {
     private String logradouro;
@@ -30,51 +30,26 @@ public class Endereco {
     }
 
     public void atualizarInformacoes(DadosEndereco dados){
-        if (dados.logradouro() != null){
-            if (dados.logradouro().isBlank()){
-                throw new IllegalArgumentException("Logradouro não pode estar em branco");
-            }
-            else{
-                this.logradouro = dados.logradouro();
-            }
-        }
-        if (dados.bairro() != null){
-            if (bairro.isBlank()){
-                throw new IllegalArgumentException("Bairro pode não estar em branco.");
-            }
-            else{
-                this.bairro = dados.bairro();
-            }
-        }
-        if (dados.cep() != null){
-            if (cep.isBlank()){
-                throw new IllegalArgumentException("CEP não pode estar em branco.");
-            }
-            else{
-                this.cep = dados.cep();
-            }
-        }
-        if (dados.cidade() != null){
-            if (cidade.isBlank()){
-                throw new IllegalArgumentException("Cidade não pode estar em branco.");
-            }
-            else{
-                this.cidade = dados.cidade();
-            }
-        }
-        if (dados.uf() != null){
-            if (uf.isBlank()){
-                throw new IllegalArgumentException("UF não pode estar em branco.");
-            }
-            else{
-                this.uf = dados.uf();
-            }
-        }
+        this.logradouro = obrigatorio(dados.logradouro(), this.logradouro, "Logradouro");
+        this.bairro = obrigatorio(dados.bairro(), this.bairro, "Bairro");
+        this.cep = obrigatorio(dados.cep(), this.cep, "CEP");
+        this.cidade = obrigatorio(dados.cidade(), this.cidade, "Cidade");
+        this.uf = obrigatorio(dados.uf(), this.uf, "UF");
         if (dados.numero() != null){
             this.numero = dados.numero();
         }
         if (dados.complemento() != null){
             this.complemento = dados.complemento();
         }
+    }
+
+    private static String obrigatorio(String novo, String atual, String campo){
+        if (novo == null){
+            return atual;
+        }
+        if (novo.isBlank()){
+            throw new IllegalArgumentException(campo + " não pode estar em branco.");
+        }
+        return novo;
     }
 }

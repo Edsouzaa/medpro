@@ -1,7 +1,5 @@
 package br.com.medpro.model.entity;
 
-import org.springframework.data.annotation.Id;
-
 import br.com.medpro.enums.Especialidade;
 import br.com.medpro.model.dto.DadosAtualizacaoMedico;
 import br.com.medpro.model.dto.DadosCadastroMedico;
@@ -11,21 +9,22 @@ import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
-@Entity 
+@Entity
 @Table(name = "medicos")
 @Getter
-@NoArgsConstructor 
-@AllArgsConstructor 
-@EqualsAndHashCode(of = "id") 
+@NoArgsConstructor
+@AllArgsConstructor
+@EqualsAndHashCode(of = "id")
 public class Medico {
 
-    @Id 
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
@@ -43,6 +42,7 @@ public class Medico {
     private Boolean ativo;
 
     public Medico(DadosCadastroMedico dados){
+        this.ativo = true;
         this.nome = dados.nome();
         this.email = dados.email();
         this.crm = dados.crm();
@@ -54,7 +54,7 @@ public class Medico {
     public void atualizarInformacoes(DadosAtualizacaoMedico dados){
         if (dados.nome() != null){
             if (dados.nome().isBlank()){
-                throw new IllegalArgumentException("Nome não pode estar em branco");
+                throw new IllegalArgumentException("Nome não pode estar em branco.");
             }
             this.nome = dados.nome();
         }
@@ -69,7 +69,6 @@ public class Medico {
         }
     }
 
-    
     public void excluir(){
         this.ativo = false;
     }
